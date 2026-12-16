@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Het bouwteam van het FID-dashboard</title>
+<style>
+  :root {
+    --bg: #0b1020; --bg2: #121a33; --rand: rgba(255,255,255,.09); --tekst: #e8ecf7; --zacht: #9aa6c4;
+    --goud: #f5b942; --blauw: #5b8cff; --paars: #a678ff; --groen: #35d39a; --rood: #ff6b7d; --cyaan: #38d3f5;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: radial-gradient(1200px 600px at 15% -10%, #1d2a5c 0%, transparent 60%),
+                               radial-gradient(900px 500px at 100% 0%, #3a1d5c 0%, transparent 55%), var(--bg);
+         color: var(--tekst); font: 14px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .pagina { max-width: 1180px; margin: 0 auto; padding: 36px 22px 60px; }
+  .kicker { letter-spacing: .18em; text-transform: uppercase; font-size: 11px; color: var(--goud); font-weight: 700; }
+  h1 { font-size: 34px; line-height: 1.15; margin: 6px 0 8px; background: linear-gradient(90deg,#fff,#b9c8ff 55%,#d7b8ff);
+       -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .intro { color: var(--zacht); max-width: 760px; font-size: 15px; margin: 0 0 22px; }
+  h2 { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--zacht); margin: 38px 0 14px; display: flex; align-items: center; gap: 10px; }
+  h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--rand), transparent); }
+
+  /* cijfers */
+  .cijfers { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .cijfer { background: linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.02)); border: 1px solid var(--rand);
+            border-radius: 14px; padding: 14px 16px; }
+  .cijfer b { display: block; font-size: 26px; font-variant-numeric: tabular-nums; }
+  .cijfer span { color: var(--zacht); font-size: 12px; }
+
+  /* de flow */
+  .flowkaart { position: relative; background: linear-gradient(180deg, rgba(18,26,51,.85), rgba(11,16,32,.85)); border: 1px solid var(--rand);
+               border-radius: 20px; padding: 18px; overflow: hidden; }
+  svg.flow { width: 100%; height: auto; display: block; }
+  .node rect { rx: 14; stroke-width: 1.5; }
+  .node text { fill: var(--tekst); font-size: 13px; font-weight: 700; }
+  .node .sub { fill: var(--zacht); font-size: 10.5px; font-weight: 500; }
+  .node .ico { font-size: 18px; }
+  .pad { fill: none; stroke: rgba(255,255,255,.14); stroke-width: 2; }
+  .pad.terug { stroke-dasharray: 5 6; stroke: rgba(255,107,125,.45); }
+  .lane { font-size: 10px; letter-spacing: .18em; text-transform: uppercase; fill: rgba(255,255,255,.35); font-weight: 700; }
+  .vonk { filter: drop-shadow(0 0 6px currentColor); }
+  .glow-goud { stroke: var(--goud); fill: rgba(245,185,66,.10); }
+  .glow-blauw { stroke: var(--blauw); fill: rgba(91,140,255,.10); }
+  .glow-paars { stroke: var(--paars); fill: rgba(166,120,255,.10); }
+  .glow-groen { stroke: var(--groen); fill: rgba(53,211,154,.10); }
+  .glow-cyaan { stroke: var(--cyaan); fill: rgba(56,211,245,.10); }
+  .glow-rood { stroke: var(--rood); fill: rgba(255,107,125,.10); }
+  .puls { animation: puls 2.8s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+  @keyframes puls { 0%,100% { opacity: .55 } 50% { opacity: 1 } }
+
+  /* team */
+  .team { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .lid { position: relative; border-radius: 16px; padding: 16px 16px 14px; border: 1px solid var(--rand);
+         background: linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.015)); overflow: hidden; }
+  .lid::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--kl); }
+  .lid .kop { display: flex; gap: 10px; align-items: center; margin-bottom: 6px; }
+  .lid .av { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font-size: 20px;
+             background: color-mix(in srgb, var(--kl) 22%, transparent); border: 1px solid color-mix(in srgb, var(--kl) 60%, transparent); }
+  .lid h3 { margin: 0; font-size: 15px; }
+  .lid .rol { font-size: 11px; color: var(--kl); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .lid ul { margin: 8px 0 0; padding-left: 16px; color: #cdd5ea; font-size: 13px; }
+  .lid li { margin: 3px 0; }
+  .lid .niet { color: var(--rood); }
+
+  /* checks */
+  .checks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .check { border-radius: 14px; padding: 13px 14px; border: 1px solid var(--rand); background: rgba(255,255,255,.035); }
+  .check .t { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .check b { font-size: 14px; }
+  .check .tijd { font-size: 11px; color: var(--zacht); white-space: nowrap; }
+  .check p { margin: 6px 0 0; color: #c3cbe0; font-size: 12.5px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--groen); box-shadow: 0 0 10px var(--groen); display: inline-block; margin-right: 6px; }
+
+  /* veiligheid: ringen */
+  .veilig { display: grid; grid-template-columns: 360px 1fr; gap: 20px; align-items: center; }
+  .ringen { position: relative; width: 340px; height: 340px; margin: 0 auto; }
+  .ring { position: absolute; border-radius: 50%; border: 1.5px solid; display: grid; place-items: start center; }
+  .ring span { margin-top: 8px; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; background: var(--bg); padding: 0 6px; }
+  .kern { position: absolute; inset: 132px; border-radius: 50%; display: grid; place-items: center; text-align: center;
+          background: radial-gradient(circle, rgba(245,185,66,.35), rgba(245,185,66,.05)); border: 1.5px solid var(--goud); font-size: 11.5px; font-weight: 700; }
+  .regels { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .regel { border-left: 3px solid var(--kl); background: rgba(255,255,255,.035); border-radius: 0 12px 12px 0; padding: 10px 12px; }
+  .regel b { display: block; font-size: 13px; }
+  .regel span { color: #c3cbe0; font-size: 12.5px; }
+
+  .voet { margin-top: 34px; color: var(--zacht); font-size: 12px; text-align: center; }
+  @media (max-width: 900px) { .cijfers { grid-template-columns: repeat(2, 1fr); } .team, .checks { grid-template-columns: 1fr 1fr; }
+                              .veilig { grid-template-columns: 1fr; } .regels { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .team, .checks { grid-template-columns: 1fr; } h1 { font-size: 26px; } }
+</style>
+</head>
+<body>
+<div class="pagina">
+  <div class="kicker">FID Finance · KPI-dashboard · december 2026</div>
+  <h1>Het bouwteam in bb:<br>één mens die beslist, agents die bouwen, poorten die bewaken</h1>
+  <p class="intro">Van idee tot productie gaat elke wijziging langs dezelfde lijn: een issue, een bouwer, een reviewer,
+  een batterij automatische controles en pas dan een mens die merget. Niets komt in productie zonder Bart.</p>
+
+  <div class="cijfers">
+    <div class="cijfer"><b>±6.300</b><span>automatische tests</span></div>
+    <div class="cijfer"><b>±1.400</b><span>mutatiecontroles: elke beveiliging wordt uitgezet en moet een test rood maken</span></div>
+    <div class="cijfer"><b>9</b><span>poorten per pull request</span></div>
+    <div class="cijfer"><b>2</b><span>reviewrondes, daarna beslist een mens</span></div>
+    <div class="cijfer"><b>0</b><span>merges zonder Bart</span></div>
+  </div>
+
+  <h2>De lijn van idee tot productie</h2>
+  <div class="flowkaart">
+    <svg class="flow" viewBox="0 0 1120 470" role="img" aria-label="Flow van idee tot productie">
+      <defs>
+        <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#f5b942"/><stop offset=".5" stop-color="#a678ff"/><stop offset="1" stop-color="#35d39a"/></linearGradient>
+      </defs>
+      <!-- banen -->
+      <text class="lane" x="18" y="32">Mens</text>
+      <text class="lane" x="18" y="170">Agents</text>
+      <text class="lane" x="18" y="318">Automatische poorten</text>
+      <text class="lane" x="18" y="440">Productie</text>
+      <line x1="10" x2="1110" y1="120" y2="120" stroke="rgba(255,255,255,.05)"/>
+      <line x1="10" x2="1110" y1="265" y2="265" stroke="rgba(255,255,255,.05)"/>
+      <line x1="10" x2="1110" y1="395" y2="395" stroke="rgba(255,255,255,.05)"/>
+
+      <!-- paden -->
+      <path id="p1" class="pad" d="M150 72 C 200 72, 200 72, 250 72"/>
+      <path id="p2" class="pad" d="M390 72 C 430 72, 410 190, 450 190"/>
+      <path id="p3" class="pad" d="M590 190 C 610 190, 610 190, 640 190"/>
+      <path id="p4" class="pad" d="M780 190 C 810 190, 800 320, 840 320"/>
+      <path id="p5" class="pad" d="M980 320 C 1010 320, 1010 72, 960 72"/>
+      <path id="p6" class="pad" d="M890 100 C 890 200, 700 430, 560 430"/>
+      <path id="p7" class="pad" d="M430 430 C 400 430, 380 430, 340 430"/>
+      <path id="pt" class="pad terug" d="M710 160 C 710 120, 520 120, 520 160"/>
+      <path id="pc" class="pad terug" d="M910 290 C 910 250, 560 250, 540 220"/>
+
+      <!-- vonken die over de lijn lopen -->
+      <g class="vonk" style="color:#f5b942"><circle r="4" fill="#f5b942"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle></g>
+      <g class="vonk" style="color:#a678ff"><circle r="4" fill="#a678ff"><animateMotion dur="2.6s" repeatCount="indefinite" begin=".4s"><mpath href="#p2"/></animateMotion></circle></g>
+      <g class="vonk" style="color:#5b8cff"><circle r="4" fill="#5b8cff"><animateMotion dur="1.8s" repeatCount="indefinite" begin=".8s"><mpath href="#p3"/></animateMotion></circle></g>
+      <g class="vonk" style="color:#38d3f5"><circle r="4" fill="#38d3f5"><animateMotion dur="2.4s" repeatCount="indefinite" begin="1.1s"><mpath href="#p4"/></animateMotion></circle></g>
+      <g class="vonk" style="color:#35d39a"><circle r="4" fill="#35d39a"><animateMotion dur="2.6s" repeatCount="indefinite" begin="1.5s"><mpath href="#p5"/></animateMotion></circle></g>
+      <g class="vonk" style="color:#f5b942"><circle r="4.5" fill="#f5b942"><animateMotion dur="3s" repeatCount="indefinite" begin="2s"><mpath href="#p6"/></animateMotion></circle></g>
+      <g class="vonk" style="color:#35d39a"><circle r="4" fill="#35d39a"><animateMotion dur="1.6s" repeatCount="indefinite" begin="2.4s"><mpath href="#p7"/></animateMotion></circle></g>
+      <g style="color:#ff6b7d"><circle r="3" fill="#ff6b7d"><animateMotion dur="2.8s" repeatCount="indefinite" begin="1s"><mpath href="#pt"/></animateMotion></circle></g>
+
+      <!-- knooppunten -->
+      <g class="node"><rect x="40" y="40" width="110" height="64" class="glow-goud"/><text x="54" y="66" class="ico">💡</text><text x="80" y="66">Idee</text><text x="54" y="88" class="sub">Bart, in gewone taal</text></g>
+      <g class="node"><rect x="250" y="40" width="140" height="64" class="glow-paars"/><text x="264" y="66" class="ico">🧭</text><text x="290" y="66">Regisseur</text><text x="264" y="88" class="sub">plan · vragen · issue</text></g>
+      <g class="node"><rect x="450" y="158" width="140" height="64" class="glow-blauw"/><text x="464" y="184" class="ico">🛠️</text><text x="490" y="184">Bouwer</text><text x="464" y="206" class="sub">code · tests · docs → PR</text></g>
+      <g class="node"><rect x="640" y="158" width="140" height="64" class="glow-paars"/><text x="654" y="184" class="ico">🔍</text><text x="680" y="184">Reviewer</text><text x="654" y="206" class="sub">akkoord of terug</text></g>
+      <g class="node"><rect x="840" y="288" width="140" height="64" class="glow-cyaan"/><text x="854" y="314" class="ico">🧪</text><text x="880" y="314">9 poorten</text><text x="854" y="336" class="sub">tests · mutaties · beelden</text></g>
+      <g class="node"><rect x="830" y="40" width="130" height="64" class="glow-goud puls"/><text x="844" y="66" class="ico">✅</text><text x="870" y="66">Merge</text><text x="844" y="88" class="sub">alleen Bart</text></g>
+      <g class="node"><rect x="430" y="398" width="130" height="64" class="glow-groen"/><text x="444" y="424" class="ico">🚀</text><text x="470" y="424">Uitrol</text><text x="444" y="446" class="sub">Railway, automatisch</text></g>
+      <g class="node"><rect x="210" y="398" width="130" height="64" class="glow-groen"/><text x="224" y="424" class="ico">🩺</text><text x="250" y="424">Rooktest</text><text x="224" y="446" class="sub">healthz · versie · Sentry</text></g>
+
+      <!-- labels bij terugpijlen -->
+      <text x="560" y="126" fill="#ff8a98" font-size="10.5">afgekeurd → nieuwe ronde (max 2, dan mens)</text>
+      <text x="610" y="248" fill="#ff8a98" font-size="10.5">rood of conflict → regisseur stuurt bouwer bij of lost het op</text>
+      <text x="400" y="62" fill="#9aa6c4" font-size="10.5">label factory</text>
+      <text x="988" y="200" fill="#9aa6c4" font-size="10.5">groen +</text>
+      <text x="988" y="214" fill="#9aa6c4" font-size="10.5">voor/na</text>
+    </svg>
+  </div>
+
+  <h2>Wie doet wat</h2>
+  <div class="team">
+    <div class="lid" style="--kl:#f5b942">
+      <div class="kop"><div class="av">👤</div><div><div class="rol">Eigenaar</div><h3>Bart</h3></div></div>
+      <ul><li>Bedenkt wat er moet komen en kiest bij twijfel</li><li>Kijkt beelden voor en na bij elke ontwerpwijziging</li>
+          <li><b>Merget</b>, en daarmee gaat het live</li><li>Regelt Railway, sleutels en budget</li></ul>
+    </div>
+    <div class="lid" style="--kl:#a678ff">
+      <div class="kop"><div class="av">🧭</div><div><div class="rol">Regisseur · Claude Opus</div><h3>Deze bb-thread</h3></div></div>
+      <ul><li>Vertaalt wensen naar plannen en issues, met afhankelijkheden</li><li>Zoekt in de code wat er al is (hulpagents)</li>
+          <li>Lost conflicten op, bewaakt CI, repareert de bouwlijn</li><li>Controleert de stand op GitHub vóór "klaar om te mergen"</li>
+          <li class="niet">Merget nooit</li></ul>
+    </div>
+    <div class="lid" style="--kl:#38d3f5">
+      <div class="kop"><div class="av">🏭</div><div><div class="rol">bb software factory</div><h3>De wachtrij</h3></div></div>
+      <ul><li>Pakt issues met label <code>factory</code> op, één tegelijk</li><li>Start per issue een eigen bouwer en reviewer</li>
+          <li>Labels: <code>factory:bezig</code>, <code>factory:mens-nodig</code></li><li>Na 2 afgekeurde rondes: stoppen en een mens vragen</li></ul>
+    </div>
+    <div class="lid" style="--kl:#5b8cff">
+      <div class="kop"><div class="av">🛠️</div><div><div class="rol">Bouwer · Claude Sonnet</div><h3>Per issue een eigen thread</h3></div></div>
+      <ul><li>Eigen branch, schrijft code én tests</li><li>Voegt mutatiecontroles, kennisbank en architectuur toe</li>
+          <li>Draait de volledige suite met echte Postgres</li><li>Opent de PR met bewijs per bewering</li></ul>
+    </div>
+    <div class="lid" style="--kl:#a678ff">
+      <div class="kop"><div class="av">🔍</div><div><div class="rol">Reviewer · Claude Opus</div><h3>De tweede blik</h3></div></div>
+      <ul><li>Leest de PR tegen het issue, regel voor regel</li><li>Draait zelf tests en mutaties na</li>
+          <li>Let op rechten, kantoor-isolatie, XSS, datalekken</li><li>Akkoord, of terug met concrete punten</li></ul>
+    </div>
+    <div class="lid" style="--kl:#35d39a">
+      <div class="kop"><div class="av">⚙️</div><div><div class="rol">GitHub + Railway</div><h3>De machinekamer</h3></div></div>
+      <ul><li>GitHub Actions draait de poorten bij elke push</li><li>Railway rolt main uit naar productie en staging</li>
+          <li>Rooktest na elke uitrol: draait de juiste versie?</li><li>Sentry en uptime-monitor waarschuwen bij storingen</li></ul>
+    </div>
+  </div>
+
+  <h2>De poorten die elke pull request passeert</h2>
+  <div class="checks">
+    <div class="check"><div class="t"><b><i class="dot"></i>pytest</b><span class="tijd">±25 min</span></div><p>±6.300 tests met een echte Postgres-database, inclusief browsertests in Chromium.</p></div>
+    <div class="check"><div class="t"><b><i class="dot"></i>Mutatiecontrole</b><span class="tijd">per PR + elke nacht</span></div><p>Zet telkens één beveiliging bewust uit; een test móét rood worden. Vangt tests die niets bewijzen.</p></div>
+    <div class="check"><div class="t"><b><i class="dot"></i>Schermen</b><span class="tijd">±5 min</span></div><p>42 schermafbeeldingen (licht, donker, mobiel), plus een rustcheck: twee keer dezelfde pagina moet hetzelfde beeld geven.</p></div>
+    <div class="check"><div class="t"><b><i class="dot"></i>XBRL ×3</b><span class="tijd">±15 min</span></div><p>Deponering micro, klein en middelgroot gevalideerd tegen de echte KVK-taxonomie (Arelle).</p></div>
+    <div class="check"><div class="t"><b><i class="dot"></i>Vpb-XBRL</b><span class="tijd">±1 min</span></div><p>De vpb-aangifte tegen de taxonomie van de Belastingdienst.</p></div>
+    <div class="check"><div class="t"><b><i class="dot"></i>Geheimen</b><span class="tijd">seconden</span></div><p>Geen sleutel, wachtwoord of token in de code.</p></div>
+    <div class="check"><div class="t"><b><i class="dot"></i>Pakketten</b><span class="tijd">seconden</span></div><p>Bekende kwetsbaarheden in gebruikte bibliotheken.</p></div>
+    <div class="check"><div class="t"><b><i class="dot"></i>Rooktest</b><span class="tijd">na uitrol</span></div><p>Na elke uitrol: leeft de app, en draait de juiste versie?</p></div>
+  </div>
+
+  <h2>Hoe het veilig blijft</h2>
+  <div class="veilig">
+    <div class="ringen" aria-hidden="true">
+      <div class="ring" style="inset:0;border-color:rgba(53,211,154,.55);color:#35d39a"><span>productie bewaakt</span></div>
+      <div class="ring" style="inset:34px;border-color:rgba(56,211,245,.55);color:#38d3f5"><span>9 poorten</span></div>
+      <div class="ring" style="inset:68px;border-color:rgba(166,120,255,.6);color:#a678ff"><span>reviewer</span></div>
+      <div class="ring" style="inset:100px;border-color:rgba(91,140,255,.6);color:#5b8cff"><span>regels voor agents</span></div>
+      <div class="kern">klant-<br>gegevens</div>
+    </div>
+    <div class="regels">
+      <div class="regel" style="--kl:#f5b942"><b>Een mens merget</b><span>Geen agent kan iets live zetten. Bart beslist, na groen licht en beelden voor en na.</span></div>
+      <div class="regel" style="--kl:#5b8cff"><b>Alleen lezen, tenzij gevraagd</b><span>Odoo (via MCP) en productie in Railway: alleen kijken. Schrijven alleen na uitdrukkelijke vraag van Bart.</span></div>
+      <div class="regel" style="--kl:#ff6b7d"><b>Klantdata blijft binnen</b><span>Geen klantcijfers naar GitHub, het web of zoekmachines. AI krijgt pseudoniemen; BSN's worden geweigerd.</span></div>
+      <div class="regel" style="--kl:#a678ff"><b>Niets naar buiten zonder klik</b><span>Mails, Odoo Sign en berichten aan klanten gaan pas weg na een akkoord, nooit vanzelf.</span></div>
+      <div class="regel" style="--kl:#38d3f5"><b>Elke beveiliging is getest</b><span>Rechten, kantoor-isolatie en poorten hebben een mutatiecontrole; aanvalsscenario's staan beschreven en getest.</span></div>
+      <div class="regel" style="--kl:#35d39a"><b>Grenzen op alles</b><span>Tijdslimieten in CI, een maandlimiet op AI, begrensde links die verlopen en intrekbaar zijn, en een logboek van wie wat deed.</span></div>
+      <div class="regel" style="--kl:#f5b942"><b>Geen geheimen in zicht</b><span>Sleutels staan alleen in Railway; agents lezen ze niet en zetten ze nergens neer.</span></div>
+      <div class="regel" style="--kl:#5b8cff"><b>Kleine stappen</b><span>Elke wijziging is één PR met één doel; grote wensen worden in delen na elkaar gebouwd.</span></div>
+    </div>
+  </div>
+
+  <p class="voet">FID Finance B.V. · het bouwteam van het KPI-dashboard · gemaakt met bb, Claude en GitHub</p>
+</div>
+</body>
+</html>
